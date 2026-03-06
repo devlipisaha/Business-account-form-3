@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fulfil Bank – Open a Business Bank Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#F0F2F5;min-height:100vh}
+.topbar{background:#0D1B35;padding:9px 40px;display:flex;align-items:center;gap:28px}
+.topbar span{display:flex;align-items:center;gap:7px;font-size:13px;color:#C8D6E5}
+.topbar span svg{color:#D4A017}
+.navbar{background:#091525;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:70px;border-bottom:3px solid #D4A017}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-box{width:42px;height:42px;background:#D4A017;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#091525}
+.logo-text{font-size:20px;font-weight:800;color:#FFF}
+.logo-text em{color:#D4A017;font-style:normal}
+nav{display:flex;gap:2px}
+nav a{color:#8FA3B8;text-decoration:none;font-size:13px;font-weight:500;padding:8px 12px;border-radius:6px;transition:all .15s}
+nav a:hover{color:#FFF;background:rgba(212,160,23,.1)}
+nav a.active{color:#D4A017;font-weight:700}
+.banner{background:#091525;text-align:center;padding:36px 24px 40px}
+.banner h1{font-size:32px;font-weight:800;color:#FFF;margin-bottom:8px}
+.banner h1 em{color:#D4A017;font-style:normal}
+.banner p{font-size:15px;color:#8FA3B8}
+.wrap{max-width:1020px;margin:0 auto;padding:30px 24px 70px}
+.tabs{display:flex;align-items:stretch;background:#FFF;border-radius:10px 10px 0 0;border:1px solid #DDE3EA;border-bottom:none;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:7px;padding:14px 13px;font-size:12px;font-weight:500;color:#94A3B8;flex-shrink:0;border-right:1px solid #DDE3EA;cursor:default;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s}
+.tab:last-child{border-right:none}
+.tab.active{color:#D4A017;font-weight:700;background:#FFFCF0;border-bottom:3px solid #D4A017}
+.tab.done{color:#1B3F7A;border-bottom:3px solid #1B3F7A;cursor:pointer}
+.tab-n{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.tab.active .tab-n{background:#D4A017;color:#FFF}
+.tab.done .tab-n{background:#1B3F7A;color:#FFF}
+.tab.todo .tab-n{background:#EEF2F7;color:#94A3B8}
+.prog-row{background:#FFF;border-left:1px solid #DDE3EA;border-right:1px solid #DDE3EA;padding:11px 24px;display:flex;align-items:center;gap:14px}
+.prog-lbl{font-size:13px;font-weight:700;color:#D4A017;white-space:nowrap}
+.prog-bar{flex:1;height:7px;background:#E8ECF2;border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#D4A017,#F5C842);border-radius:99px;transition:width .4s ease}
+.prog-pct{font-size:13px;color:#64748B;white-space:nowrap}
+.card{background:#FFF;border:1px solid #DDE3EA;border-top:none;border-radius:0 0 10px 10px;padding:36px 34px 32px;box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.card h2{font-size:22px;font-weight:800;color:#0F1C2E;margin-bottom:6px}
+.card .sub{font-size:14px;color:#64748B;margin-bottom:26px}
+.divider{border:none;border-top:1px solid #EEF2F7;margin:24px 0}
+.step-panel{display:none}
+.step-panel.active{display:block}
+/* BIZ TYPE CARDS */
+.biz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.biz{border:2px solid #DDE3EA;border-radius:10px;padding:18px 12px 16px;cursor:pointer;background:#FAFBFC;text-align:center;transition:all .2s}
+.biz:hover{border-color:#D4A017;background:#FFFDF5}
+.biz.sel{border-color:#D4A017;background:#FFFDF5;box-shadow:0 0 0 4px rgba(212,160,23,.12)}
+.biz-emoji{font-size:26px;display:block;margin-bottom:8px}
+.biz h3{font-size:13px;font-weight:700;color:#0F1C2E;margin-bottom:4px}
+.biz p{font-size:11.5px;color:#64748B;line-height:1.5}
+.rdot-wrap{display:flex;justify-content:center;margin-bottom:8px}
+.rdot{width:19px;height:19px;border-radius:50%;border:2px solid #CBD5E1;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
+.biz.sel .rdot{border-color:#D4A017}
+.rfill{width:9px;height:9px;border-radius:50%;background:#D4A017;display:none}
+.biz.sel .rfill{display:block}
+.biz-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.biz2{border:2px solid #DDE3EA;border-radius:10px;padding:14px 16px;cursor:pointer;background:#FAFBFC;display:flex;align-items:center;gap:12px;transition:all .2s}
+.biz2:hover{border-color:#D4A017;background:#FFFDF5}
+.biz2.sel{border-color:#D4A017;background:#FFFDF5;box-shadow:0 0 0 4px rgba(212,160,23,.12)}
+.biz2-emoji{font-size:22px;flex-shrink:0}
+.biz2-rdot{width:19px;height:19px;border-radius:50%;border:2px solid #CBD5E1;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
+.biz2.sel .biz2-rdot{border-color:#D4A017}
+.biz2-rfill{width:9px;height:9px;border-radius:50%;background:#D4A017;display:none}
+.biz2.sel .biz2-rfill{display:block}
+.biz2 h3{font-size:13.5px;font-weight:700;color:#0F1C2E;margin-bottom:3px}
+.biz2 p{font-size:12px;color:#64748B}
+/* FIELDS */
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:600;color:#374151}
+.req{color:#D4A017}
+.field input,.field select,.field textarea{border:1.5px solid #DDE3EA;border-radius:8px;padding:11px 14px;font-size:14px;font-family:'Inter',sans-serif;color:#0F1C2E;background:#FAFBFC;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#D4A017;background:#fff;box-shadow:0 0 0 3px rgba(212,160,23,.1)}
+.field textarea{resize:vertical;min-height:88px}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.field input.invalid,.field select.invalid,.field textarea.invalid{border-color:#EF4444 !important;background:#FFF8F8 !important;box-shadow:0 0 0 3px rgba(239,68,68,.1) !important}
+.err-msg{font-size:12px;color:#EF4444;display:none;margin-top:2px}
+.field.has-error .err-msg{display:block}
+.span2{grid-column:span 2}
+/* FILE */
+.file-upload{border:2px dashed #DDE3EA;border-radius:10px;padding:22px;text-align:center;cursor:pointer;transition:all .2s;background:#FAFBFC;position:relative}
+.file-upload:hover{border-color:#D4A017;background:#FFFDF5}
+.file-upload.invalid{border-color:#EF4444 !important;background:#FFF8F8 !important}
+.file-upload input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.file-upload svg{color:#D4A017;margin-bottom:8px}
+.file-upload p{font-size:13px;color:#64748B}
+.file-upload strong{color:#D4A017}
+.file-name{font-size:12px;color:#166534;font-weight:600;margin-top:5px;display:none}
+/* REVIEW */
+.review-section{margin-bottom:20px}
+.review-section h4{font-size:12px;font-weight:700;color:#D4A017;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid #EEF2F7;text-transform:uppercase;letter-spacing:.06em}
+.review-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F8F9FA}
+.review-row span:first-child{font-size:13px;color:#64748B}
+.review-row span:last-child{font-size:13px;font-weight:600;color:#0F1C2E;text-align:right;max-width:60%}
+/* SUCCESS */
+.success-box{text-align:center;padding:50px 20px}
+.success-icon{width:76px;height:76px;background:#D4A017;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:34px;color:#FFF;font-weight:800}
+.success-box h3{font-size:26px;font-weight:800;color:#0F1C2E;margin-bottom:10px}
+.success-box p{font-size:15px;color:#64748B;max-width:440px;margin:0 auto;line-height:1.6}
+/* BTNS */
+.footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:30px}
+.footer-right{display:flex;align-items:center;gap:14px}
+.btn-ghost{background:none;border:none;color:#D4A017;font-size:14px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0}
+.btn-ghost:hover{color:#B38600}
+.btn-back{background:#FFF;color:#374151;border:1.5px solid #DDE3EA;border-radius:9px;padding:12px 22px;font-size:14px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s}
+.btn-back:hover{border-color:#D4A017;color:#D4A017}
+.btn-back svg{width:15px;height:15px}
+.btn-next{background:#D4A017;color:#FFF;border:none;border-radius:9px;padding:12px 26px;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:9px;box-shadow:0 4px 18px rgba(212,160,23,.4);transition:all .2s}
+.btn-next:hover{background:#B38600;transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,160,23,.55)}
+.btn-next svg{width:16px;height:16px}
+.btn-submit{background:#166534;color:#FFF;border:none;border-radius:9px;padding:12px 26px;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:9px;box-shadow:0 4px 18px rgba(22,101,52,.3);transition:all .2s}
+.btn-submit:hover{background:#14532d;transform:translateY(-1px)}
+.btn-submit svg{width:16px;height:16px}
+.notice{background:#FFF9EC;border:1px solid #F5C842;border-left:4px solid #D4A017;border-radius:9px;padding:13px 16px;margin-top:18px}
+.notice p{font-size:13px;color:#5C4A10;line-height:1.6}
+.notice strong{color:#0F1C2E}
+.sec{display:flex;align-items:center;gap:7px;margin-top:18px;font-size:12px;color:#94A3B8}
+.sec svg{color:#D4A017}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#EF4444;color:#FFF;padding:12px 22px;border-radius:9px;font-size:14px;font-weight:600;font-family:'Inter',sans-serif;box-shadow:0 4px 20px rgba(239,68,68,.4);z-index:9999;display:none;align-items:center;gap:8px;white-space:nowrap}
+.toast.show{display:flex}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:998;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#FFF;border-radius:14px;padding:34px 30px;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal h3{font-size:20px;font-weight:800;color:#0F1C2E;margin-bottom:8px}
+.modal p{font-size:14px;color:#64748B;margin-bottom:22px;line-height:1.6}
+.modal-btns{display:flex;gap:12px;justify-content:center}
+.modal-cancel{background:#F0F2F5;color:#374151;border:none;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer}
+.modal-confirm{background:#D4A017;color:#FFF;border:none;border-radius:8px;padding:11px 22px;font-size:14px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer}
+.modal-confirm:hover{background:#B38600}
+@media(max-width:780px){
+  .navbar{padding:0 16px} nav{display:none}
+  .banner{padding:22px 16px} .banner h1{font-size:22px}
+  .card{padding:20px 14px}
+  .biz-grid{grid-template-columns:repeat(2,1fr)}
+  .biz-grid-2,.field-grid{grid-template-columns:1fr}
+  .span2{grid-column:span 1}
+  .wrap{padding:14px 10px 50px}
+  .topbar{padding:8px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+  <span id="toastMsg">Please complete all required fields.</span>
+</div>
+
+<div class="topbar">
+  <span><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.8 19.8 0 01.21 1.21 2 2 0 012.2 0h3a2 2 0 012 1.72c.17.96.4 1.86.68 2.73a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.35-1.35a2 2 0 012.11-.45c.87.28 1.77.51 2.73.68A2 2 0 0122 14.92z"/></svg>+44 20 8895 6493</span>
+  <span><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Diplomatic Jurisdiction – Foreign Trade Mission Office (ETMO)</span>
+</div>
+
+<div class="navbar">
+  <div class="logo"><div class="logo-box">F</div><span class="logo-text">Fulfil<em>Bank</em></span></div>
+  <nav>
+    <a href="#">Home</a><a href="#">About Us</a><a href="#">Fee</a>
+    <a href="#" class="active">Open Account</a>
+    <a href="#">KTT Account</a><a href="#">Services</a>
+    <a href="#">Documents Verification</a><a href="#">Contact Us</a>
+  </nav>
+</div>
+
+<div class="banner">
+  <h1>Open a Business <em>Bank Account</em></h1>
+  <p>Set up your company's account — all business structures supported.</p>
+</div>
+
+<div class="wrap">
+  <div class="tabs" id="stepTabs">
+    <div class="tab active" data-step="1"><div class="tab-n">1</div>Business Type</div>
+    <div class="tab todo"   data-step="2"><div class="tab-n">2</div>Company Details</div>
+    <div class="tab todo"   data-step="3"><div class="tab-n">3</div>Director Info</div>
+    <div class="tab todo"   data-step="4"><div class="tab-n">4</div>Address &amp; Contact</div>
+    <div class="tab todo"   data-step="5"><div class="tab-n">5</div>Transaction Profile</div>
+    <div class="tab todo"   data-step="6"><div class="tab-n">6</div>Source of Funds</div>
+    <div class="tab todo"   data-step="7"><div class="tab-n">7</div>KYC Uploads</div>
+    <div class="tab todo"   data-step="8"><div class="tab-n">8</div>Review &amp; Submit</div>
+  </div>
+  <div class="prog-row">
+    <span class="prog-lbl" id="progLabel">Step 1 of 8</span>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:10%"></div></div>
+    <span class="prog-pct" id="progPct">10% Complete</span>
+  </div>
+
+  <div class="card">
+
+    <!-- STEP 1: Business Type -->
+    <div class="step-panel active" id="panel-1">
+      <h2>Select Your Business Type</h2>
+      <p class="sub">Please choose the legal structure that best describes your company.</p>
+      <div class="divider"></div>
+      <div class="biz-grid">
+        <div class="biz sel" onclick="pickBiz(this)"><div class="rdot-wrap"><div class="rdot"><div class="rfill"></div></div></div><span class="biz-emoji">🏢</span><h3>Limited Company</h3><p>Private Ltd or Public Ltd registered entity.</p></div>
+        <div class="biz" onclick="pickBiz(this)"><div class="rdot-wrap"><div class="rdot"><div class="rfill"></div></div></div><span class="biz-emoji">🤝</span><h3>Partnership</h3><p>General, limited, or LLP partnership agreement.</p></div>
+        <div class="biz" onclick="pickBiz(this)"><div class="rdot-wrap"><div class="rdot"><div class="rfill"></div></div></div><span class="biz-emoji">👤</span><h3>Sole Trader</h3><p>Self-employed individual running their own business.</p></div>
+        <div class="biz" onclick="pickBiz(this)"><div class="rdot-wrap"><div class="rdot"><div class="rfill"></div></div></div><span class="biz-emoji">🌐</span><h3>Foreign Company</h3><p>Non-UK registered company opening a local account.</p></div>
+      </div>
+      <div class="biz-grid-2">
+        <div class="biz2" onclick="pickBiz(this)"><div class="biz2-rdot"><div class="biz2-rfill"></div></div><span class="biz2-emoji">🏛️</span><div><h3>Charity / Non-Profit</h3><p>Registered charitable or not-for-profit organisation.</p></div></div>
+        <div class="biz2" onclick="pickBiz(this)"><div class="biz2-rdot"><div class="biz2-rfill"></div></div><span class="biz2-emoji">⚙️</span><div><h3>Other / Trust</h3><p>Trusts, foundations, associations or other structures.</p></div></div>
+      </div>
+      <div class="notice"><p>💡 <strong>Not sure which type applies?</strong> Contact our team at <strong>+44 20 8895 6493</strong> before proceeding.</p></div>
+      <div class="divider"></div>
+      <div class="footer">
+        <button class="btn-ghost" onclick="openSaveModal()">Save &amp; Continue Later</button>
+        <div class="footer-right">
+          <button class="btn-next" onclick="nextStep(1)">Next: Company Details <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: Company Details -->
+    <div class="step-panel" id="panel-2">
+      <h2>Company Details</h2>
+      <p class="sub">Provide your company's registered information.</p>
+      <div class="divider"></div>
+      <div class="field-grid">
+        <div class="field" id="f-coName"><label>Registered Company Name <span class="req">*</span></label><input type="text" id="coName" placeholder="e.g. Acme Holdings Ltd"><span class="err-msg">Company name is required.</span></div>
+        <div class="field"><label>Trading Name (if different)</label><input type="text" id="tradeName" placeholder="e.g. Acme Group"></div>
+        <div class="field" id="f-regNum"><label>Company Registration Number <span class="req">*</span></label><input type="text" id="regNum" placeholder="e.g. 12345678"><span class="err-msg">Registration number is required.</span></div>
+        <div class="field" id="f-incDate"><label>Date of Incorporation <span class="req">*</span></label><input type="date" id="incDate"><span class="err-msg">Date of incorporation is required.</span></div>
+        <div class="field" id="f-incCountry"><label>Country of Incorporation <span class="req">*</span></label><select id="incCountry"><option value="">Select country</option><option>United Kingdom</option><option>United States</option><option>Germany</option><option>France</option><option>Australia</option><option>Canada</option><option>Other</option></select><span class="err-msg">Please select a country.</span></div>
+        <div class="field" id="f-industry"><label>Industry / Business Activity <span class="req">*</span></label><input type="text" id="industry" placeholder="e.g. Technology Services"><span class="err-msg">Industry is required.</span></div>
+        <div class="field" id="f-coEmail"><label>Company Email <span class="req">*</span></label><input type="email" id="coEmail" placeholder="e.g. info@company.com"><span class="err-msg">A valid company email is required.</span></div>
+        <div class="field" id="f-coPhone"><label>Company Phone <span class="req">*</span></label><input type="tel" id="coPhone" placeholder="e.g. +44 20 1234 5678"><span class="err-msg">Company phone is required.</span></div>
+        <div class="field"><label>Company Website</label><input type="url" id="coWeb" placeholder="e.g. https://company.com"></div>
+        <div class="field"><label>VAT / Tax Number</label><input type="text" id="vatNum" placeholder="e.g. GB123456789"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="footer">
+        <button class="btn-ghost" onclick="openSaveModal()">Save &amp; Continue Later</button>
+        <div class="footer-right">
+          <button class="btn-back" onclick="goTo(1)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back</button>
+          <button class="btn-next" onclick="nextStep(2)">Next: Director Info <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Director Info -->
+    <div class="step-panel" id="panel-3">
+      <h2>Director Information</h2>
+      <p class="sub">Please provide details of the primary company director or authorised signatory.</p>
+      <div class="divider"></div>
+      <div class="field-grid">
+        <div class="field" id="f-dirFirst"><label>Director First Name <span class="req">*</span></label><input type="text" id="dirFirst" placeholder="e.g. John"><span class="err-msg">First name is required.</span></div>
+        <div class="field" id="f-dirLast"><label>Director Last Name <span class="req">*</span></label><input type="text" id="dirLast" placeholder="e.g. Smith"><span class="err-msg">Last name is required.</span></div>
+        <div class="field" id="f-dirDob"><label>Date of Birth <span class="req">*</span></label><input type="date" id="dirDob"><span class="err-msg">Date of birth is required.</span></div>
+        <div class="field" id="f-dirNat"><label>Nationality <span class="req">*</span></label><select id="dirNat"><option value="">Select nationality</option><option>British</option><option>American</option><option>German</option><option>French</option><option>Australian</option><option>Other</option></select><span class="err-msg">Please select nationality.</span></div>
+        <div class="field" id="f-dirEmail"><label>Director Email <span class="req">*</span></label><input type="email" id="dirEmail" placeholder="e.g. director@company.com"><span class="err-msg">A valid email is required.</span></div>
+        <div class="field" id="f-dirPhone"><label>Director Phone <span class="req">*</span></label><input type="tel" id="dirPhone" placeholder="e.g. +44 7700 900000"><span class="err-msg">Phone number is required.</span></div>
+        <div class="field" id="f-ownership"><label>Ownership % <span class="req">*</span></label><input type="number" id="ownership" placeholder="e.g. 51" min="0" max="100"><span class="err-msg">Ownership percentage is required.</span></div>
+        <div class="field" id="f-dirRole"><label>Role / Title <span class="req">*</span></label><input type="text" id="dirRole" placeholder="e.g. CEO / Managing Director"><span class="err-msg">Role or title is required.</span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="footer">
+        <button class="btn-ghost" onclick="openSaveModal()">Save &amp; Continue Later</button>
+        <div class="footer-right">
+          <button class="btn-back" onclick="goTo(2)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back</button>
+          <button class="btn-next" onclick="nextStep(3)">Next: Address &amp; Contact <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: Address -->
+    <div class="step-panel" id="panel-4">
+      <h2>Address &amp; Contact</h2>
+      <p class="sub">Provide the company's registered office address.</p>
+      <div class="divider"></div>
+      <div class="field-grid">
+        <div class="field span2" id="f-coStreet"><label>Registered Office Address <span class="req">*</span></label><input type="text" id="coStreet" placeholder="e.g. 12 Baker Street, London"><span class="err-msg">Address is required.</span></div>
+        <div class="field" id="f-coCity"><label>City <span class="req">*</span></label><input type="text" id="coCity" placeholder="e.g. London"><span class="err-msg">City is required.</span></div>
+        <div class="field" id="f-coPostcode"><label>Postcode / ZIP <span class="req">*</span></label><input type="text" id="coPostcode" placeholder="e.g. W1U 3BW"><span class="err-msg">Postcode is required.</span></div>
+        <div class="field" id="f-coCountry"><label>Country <span class="req">*</span></label><select id="coCountry"><option value="">Select country</option><option>United Kingdom</option><option>United States</option><option>Germany</option><option>France</option><option>Australia</option><option>Other</option></select><span class="err-msg">Please select a country.</span></div>
+        <div class="field"><label>Operating Country (if different)</label><select id="opCountry"><option value="">Select country</option><option>United Kingdom</option><option>United States</option><option>Germany</option><option>France</option><option>Other</option></select></div>
+      </div>
+      <div class="divider"></div>
+      <div class="footer">
+        <button class="btn-ghost" onclick="openSaveModal()">Save &amp; Continue Later</button>
+        <div class="footer-right">
+          <button class="btn-back" onclick="goTo(3)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back</button>
+          <button class="btn-next" onclick="nextStep(4)">Next: Transaction Profile <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: Transaction Profile -->
+    <div class="step-panel" id="panel-5">
+      <h2>Transaction Profile</h2>
+      <p class="sub">Help us understand your company's expected banking activity.</p>
+      <div class="divider"></div>
+      <div class="field-grid">
+        <div class="field" id="f-turnover"><label>Monthly Turnover <span class="req">*</span></label><select id="turnover"><option value="">Select range</option><option>Under £10,000</option><option>£10,000 – £50,000</option><option>£50,000 – £250,000</option><option>£250,000 – £1M</option><option>Over £1M</option></select><span class="err-msg">Please select a range.</span></div>
+        <div class="field" id="f-bizTxnVol"><label>Expected Monthly Transactions <span class="req">*</span></label><select id="bizTxnVol"><option value="">Select volume</option><option>1 – 20</option><option>21 – 100</option><option>100 – 500</option><option>500+</option></select><span class="err-msg">Please select a volume.</span></div>
+        <div class="field" id="f-bizTxnSize"><label>Average Transaction Size <span class="req">*</span></label><select id="bizTxnSize"><option value="">Select range</option><option>Under £5,000</option><option>£5,000 – £50,000</option><option>£50,000 – £500,000</option><option>Over £500,000</option></select><span class="err-msg">Please select a size range.</span></div>
+        <div class="field" id="f-bizCurrencies"><label>Currencies Used <span class="req">*</span></label><input type="text" id="bizCurrencies" placeholder="e.g. GBP, USD, EUR"><span class="err-msg">Please list currencies.</span></div>
+        <div class="field span2" id="f-bizPurpose"><label>Nature of Business Transactions <span class="req">*</span></label><textarea id="bizPurpose" placeholder="Describe types of payments/receipts expected (e.g. client payments, supplier invoices, payroll)..."></textarea><span class="err-msg">Please describe your business transactions.</span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="footer">
+        <button class="btn-ghost" onclick="openSaveModal()">Save &amp; Continue Later</button>
+        <div class="footer-right">
+          <button class="btn-back" onclick="goTo(4)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back</button>
+          <button class="btn-next" onclick="nextStep(5)">Next: Source of Funds <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6: Source of Funds -->
+    <div class="step-panel" id="panel-6">
+      <h2>Source of Funds</h2>
+      <p class="sub">Declare the origin of funds that will be deposited into this business account.</p>
+      <div class="divider"></div>
+      <div class="field-grid">
+        <div class="field" id="f-bizFundSrc"><label>Primary Source of Business Funds <span class="req">*</span></label><select id="bizFundSrc"><option value="">Select source</option><option>Client Revenue / Sales</option><option>Investment Capital</option><option>Business Loans</option><option>Grants</option><option>Asset Sales</option><option>Other</option></select><span class="err-msg">Please select a source.</span></div>
+        <div class="field" id="f-bizInitDep"><label>Initial Deposit Amount <span class="req">*</span></label><input type="text" id="bizInitDep" placeholder="e.g. £50,000"><span class="err-msg">Initial deposit amount is required.</span></div>
+        <div class="field" id="f-bizFundCountry"><label>Country of Origin of Funds <span class="req">*</span></label><select id="bizFundCountry"><option value="">Select country</option><option>United Kingdom</option><option>United States</option><option>Germany</option><option>France</option><option>Australia</option><option>Other</option></select><span class="err-msg">Please select a country.</span></div>
+        <div class="field"><label>Are funds from a third party?</label><select id="thirdParty"><option value="">Select</option><option>No</option><option>Yes – investor</option><option>Yes – other</option></select></div>
+        <div class="field span2"><label>Additional Explanation</label><textarea id="bizFundExplain" placeholder="Provide additional context about the origin of your business funds..."></textarea></div>
+      </div>
+      <div class="divider"></div>
+      <div class="footer">
+        <button class="btn-ghost" onclick="openSaveModal()">Save &amp; Continue Later</button>
+        <div class="footer-right">
+          <button class="btn-back" onclick="goTo(5)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back</button>
+          <button class="btn-next" onclick="nextStep(6)">Next: KYC Uploads <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 7: KYC Uploads -->
+    <div class="step-panel" id="panel-7">
+      <h2>KYC Document Uploads</h2>
+      <p class="sub">Upload certified copies of all required company and director documents.</p>
+      <div class="divider"></div>
+      <div class="field-grid">
+        <div class="field" id="f-bizDocInc">
+          <label>Certificate of Incorporation <span class="req">*</span></label>
+          <div class="file-upload" id="fu-bizDocInc"><input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'fu-bizDocInc','fn-bizDocInc','f-bizDocInc')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p><strong>Click to upload</strong><br><span style="font-size:11px">PDF, JPG, PNG — max 10MB</span></p>
+            <p class="file-name" id="fn-bizDocInc"></p>
+          </div>
+          <span class="err-msg">Certificate of Incorporation is required.</span>
+        </div>
+        <div class="field" id="f-bizDocMemo">
+          <label>Memorandum &amp; Articles of Association <span class="req">*</span></label>
+          <div class="file-upload" id="fu-bizDocMemo"><input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'fu-bizDocMemo','fn-bizDocMemo','f-bizDocMemo')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p><strong>Click to upload</strong><br><span style="font-size:11px">PDF, JPG, PNG — max 10MB</span></p>
+            <p class="file-name" id="fn-bizDocMemo"></p>
+          </div>
+          <span class="err-msg">Memorandum &amp; Articles is required.</span>
+        </div>
+        <div class="field" id="f-bizDocDirId">
+          <label>Director Passport / ID <span class="req">*</span></label>
+          <div class="file-upload" id="fu-bizDocDirId"><input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'fu-bizDocDirId','fn-bizDocDirId','f-bizDocDirId')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p><strong>Click to upload</strong><br><span style="font-size:11px">PDF, JPG, PNG — max 10MB</span></p>
+            <p class="file-name" id="fn-bizDocDirId"></p>
+          </div>
+          <span class="err-msg">Director Passport or ID is required.</span>
+        </div>
+        <div class="field" id="f-bizDocAddr">
+          <label>Proof of Business Address <span class="req">*</span></label>
+          <div class="file-upload" id="fu-bizDocAddr"><input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'fu-bizDocAddr','fn-bizDocAddr','f-bizDocAddr')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p><strong>Click to upload</strong><br><span style="font-size:11px">Utility bill or bank statement</span></p>
+            <p class="file-name" id="fn-bizDocAddr"></p>
+          </div>
+          <span class="err-msg">Proof of business address is required.</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="footer">
+        <button class="btn-ghost" onclick="openSaveModal()">Save &amp; Continue Later</button>
+        <div class="footer-right">
+          <button class="btn-back" onclick="goTo(6)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back</button>
+          <button class="btn-next" onclick="nextStep(7)">Review &amp; Submit <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 8: Review -->
+    <div class="step-panel" id="panel-8">
+      <h2>Review &amp; Submit</h2>
+      <p class="sub">Please review your application carefully before submitting.</p>
+      <div class="divider"></div>
+      <div class="review-section"><h4>Business Type</h4>
+        <div class="review-row"><span>Selected Type</span><span id="rv-bizType">—</span></div>
+      </div>
+      <div class="review-section"><h4>Company Details</h4>
+        <div class="review-row"><span>Company Name</span><span id="rv-coName">—</span></div>
+        <div class="review-row"><span>Registration Number</span><span id="rv-regNum">—</span></div>
+        <div class="review-row"><span>Country of Incorporation</span><span id="rv-incCountry">—</span></div>
+        <div class="review-row"><span>Industry</span><span id="rv-industry">—</span></div>
+        <div class="review-row"><span>Company Email</span><span id="rv-coEmail">—</span></div>
+      </div>
+      <div class="review-section"><h4>Director</h4>
+        <div class="review-row"><span>Full Name</span><span id="rv-dirName">—</span></div>
+        <div class="review-row"><span>Email</span><span id="rv-dirEmail">—</span></div>
+        <div class="review-row"><span>Ownership %</span><span id="rv-ownership">—</span></div>
+        <div class="review-row"><span>Role</span><span id="rv-dirRole">—</span></div>
+      </div>
+      <div class="review-section"><h4>Address</h4>
+        <div class="review-row"><span>Registered Address</span><span id="rv-coAddr">—</span></div>
+        <div class="review-row"><span>Country</span><span id="rv-coCountry">—</span></div>
+      </div>
+      <div class="review-section"><h4>KYC Documents</h4>
+        <div class="review-row"><span>Certificate of Incorporation</span><span id="rv-bizDocInc" style="color:#166534;font-weight:700">—</span></div>
+        <div class="review-row"><span>Memorandum &amp; Articles</span><span id="rv-bizDocMemo" style="color:#166534;font-weight:700">—</span></div>
+        <div class="review-row"><span>Director Passport / ID</span><span id="rv-bizDocDirId" style="color:#166534;font-weight:700">—</span></div>
+        <div class="review-row"><span>Proof of Business Address</span><span id="rv-bizDocAddr" style="color:#166534;font-weight:700">—</span></div>
+      </div>
+      <div class="notice"><p>By submitting this application you confirm that all information provided is accurate and complete. Fulfil Bank will review your application and contact you within <strong>3–5 business days</strong>.</p></div>
+      <div class="divider"></div>
+      <div class="footer">
+        <button class="btn-ghost" onclick="openSaveModal()">Save &amp; Continue Later</button>
+        <div class="footer-right">
+          <button class="btn-back" onclick="goTo(7)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back</button>
+          <button class="btn-submit" onclick="submitForm()">Submit Application <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="step-panel" id="panel-success">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h3>Application Submitted!</h3>
+        <p>Thank you for applying for a Fulfil Bank Business Account. Our team will review your application and contact you within <strong>3–5 business days</strong>.</p>
+        <p style="margin-top:14px;font-size:13px;color:#94A3B8">A confirmation has been sent to your registered email address.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      256-bit SSL encrypted — your information is fully protected.
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="saveModal">
+  <div class="modal">
+    <h3>Save Progress?</h3>
+    <p>Your progress will be saved and you can continue your application later.</p>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeSaveModal()">Cancel</button>
+      <button class="modal-confirm" onclick="closeSaveModal()">Save &amp; Exit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var cur = 1;
+var TOTAL = 8;
+var pcts = {1:10,2:22,3:36,4:50,5:62,6:74,7:87,8:100};
+var selectedBiz = 'Limited Company';
+var uploadedFiles = {};
+
+var stepRules = {
+  2:[
+    {id:'coName',    wrap:'f-coName',    msg:'Company name is required.'},
+    {id:'regNum',    wrap:'f-regNum',    msg:'Registration number is required.'},
+    {id:'incDate',   wrap:'f-incDate',   msg:'Date of incorporation is required.'},
+    {id:'incCountry',wrap:'f-incCountry',msg:'Please select a country.'},
+    {id:'industry',  wrap:'f-industry',  msg:'Industry is required.'},
+    {id:'coEmail',   wrap:'f-coEmail',   msg:'A valid company email is required.',type:'email'},
+    {id:'coPhone',   wrap:'f-coPhone',   msg:'Company phone is required.'}
+  ],
+  3:[
+    {id:'dirFirst',  wrap:'f-dirFirst',  msg:'First name is required.'},
+    {id:'dirLast',   wrap:'f-dirLast',   msg:'Last name is required.'},
+    {id:'dirDob',    wrap:'f-dirDob',    msg:'Date of birth is required.'},
+    {id:'dirNat',    wrap:'f-dirNat',    msg:'Please select nationality.'},
+    {id:'dirEmail',  wrap:'f-dirEmail',  msg:'A valid email is required.',type:'email'},
+    {id:'dirPhone',  wrap:'f-dirPhone',  msg:'Phone number is required.'},
+    {id:'ownership', wrap:'f-ownership', msg:'Ownership percentage is required.'},
+    {id:'dirRole',   wrap:'f-dirRole',   msg:'Role or title is required.'}
+  ],
+  4:[
+    {id:'coStreet',  wrap:'f-coStreet',  msg:'Address is required.'},
+    {id:'coCity',    wrap:'f-coCity',    msg:'City is required.'},
+    {id:'coPostcode',wrap:'f-coPostcode',msg:'Postcode is required.'},
+    {id:'coCountry', wrap:'f-coCountry', msg:'Please select a country.'}
+  ],
+  5:[
+    {id:'turnover',     wrap:'f-turnover',     msg:'Please select a range.'},
+    {id:'bizTxnVol',    wrap:'f-bizTxnVol',    msg:'Please select a volume.'},
+    {id:'bizTxnSize',   wrap:'f-bizTxnSize',   msg:'Please select a size range.'},
+    {id:'bizCurrencies',wrap:'f-bizCurrencies',msg:'Please list currencies.'},
+    {id:'bizPurpose',   wrap:'f-bizPurpose',   msg:'Please describe your transactions.'}
+  ],
+  6:[
+    {id:'bizFundSrc',    wrap:'f-bizFundSrc',    msg:'Please select a source.'},
+    {id:'bizInitDep',    wrap:'f-bizInitDep',    msg:'Initial deposit amount is required.'},
+    {id:'bizFundCountry',wrap:'f-bizFundCountry',msg:'Please select a country.'}
+  ],
+  7:[
+    {id:'fu-bizDocInc',   wrap:'f-bizDocInc',   msg:'Certificate of Incorporation is required.',type:'file'},
+    {id:'fu-bizDocMemo',  wrap:'f-bizDocMemo',  msg:'Memorandum & Articles is required.',type:'file'},
+    {id:'fu-bizDocDirId', wrap:'f-bizDocDirId', msg:'Director Passport or ID is required.',type:'file'},
+    {id:'fu-bizDocAddr',  wrap:'f-bizDocAddr',  msg:'Proof of business address is required.',type:'file'}
+  ]
+};
+
+function validateStep(step) {
+  if (step === 1) return true;
+  var rules = stepRules[step];
+  if (!rules) return true;
+  var valid = true;
+  rules.forEach(function(r) {
+    var wrap = document.getElementById(r.wrap);
+    var errEl = wrap ? wrap.querySelector('.err-msg') : null;
+    var ok = false;
+    if (r.type === 'file') {
+      ok = !!uploadedFiles[r.id];
+      var fu = document.getElementById(r.id);
+      if (fu) fu.classList.toggle('invalid', !ok);
+    } else {
+      var el = document.getElementById(r.id);
+      var val = el ? el.value.trim() : '';
+      if (r.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      else ok = val !== '';
+      if (el) el.classList.toggle('invalid', !ok);
+    }
+    if (wrap) wrap.classList.toggle('has-error', !ok);
+    if (errEl) errEl.textContent = r.msg;
+    if (!ok) valid = false;
+  });
+  return valid;
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 3500);
+}
+
+function nextStep(from) {
+  if (!validateStep(from)) {
+    showToast('Please fill in all required fields before continuing.');
+    var firstErr = document.querySelector('#panel-'+from+' .invalid, #panel-'+from+' .file-upload.invalid');
+    if (firstErr) firstErr.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  goTo(from + 1);
+  if (from + 1 === 8) populateReview();
+}
+
+function goTo(step) {
+  document.getElementById('panel-'+cur).classList.remove('active');
+  document.querySelectorAll('.tab').forEach(function(t){
+    var s = parseInt(t.getAttribute('data-step'));
+    t.className = 'tab ' + (s===step ? 'active' : s<step ? 'done' : 'todo');
+  });
+  var pct = pcts[step];
+  document.getElementById('progFill').style.width = pct+'%';
+  document.getElementById('progLabel').textContent = 'Step '+step+' of '+TOTAL;
+  document.getElementById('progPct').textContent = pct+'% Complete';
+  cur = step;
+  document.getElementById('panel-'+step).classList.add('active');
+  window.scrollTo({top: document.querySelector('.wrap').offsetTop - 20, behavior:'smooth'});
+}
+
+function populateReview() {
+  document.getElementById('rv-bizType').textContent    = selectedBiz;
+  document.getElementById('rv-coName').textContent     = document.getElementById('coName').value||'—';
+  document.getElementById('rv-regNum').textContent     = document.getElementById('regNum').value||'—';
+  document.getElementById('rv-incCountry').textContent = document.getElementById('incCountry').value||'—';
+  document.getElementById('rv-industry').textContent   = document.getElementById('industry').value||'—';
+  document.getElementById('rv-coEmail').textContent    = document.getElementById('coEmail').value||'—';
+  var df = document.getElementById('dirFirst').value, dl = document.getElementById('dirLast').value;
+  document.getElementById('rv-dirName').textContent    = (df+' '+dl).trim()||'—';
+  document.getElementById('rv-dirEmail').textContent   = document.getElementById('dirEmail').value||'—';
+  document.getElementById('rv-ownership').textContent  = document.getElementById('ownership').value ? document.getElementById('ownership').value+'%' : '—';
+  document.getElementById('rv-dirRole').textContent    = document.getElementById('dirRole').value||'—';
+  document.getElementById('rv-coAddr').textContent     = document.getElementById('coStreet').value||'—';
+  document.getElementById('rv-coCountry').textContent  = document.getElementById('coCountry').value||'—';
+  ['bizDocInc','bizDocMemo','bizDocDirId','bizDocAddr'].forEach(function(k){
+    var el = document.getElementById('rv-'+k);
+    if (el) el.textContent = uploadedFiles['fu-'+k] ? '✓ '+uploadedFiles['fu-'+k] : '—';
+  });
+}
+
+function submitForm() {
+  document.getElementById('panel-8').classList.remove('active');
+  document.querySelector('.tabs').style.display = 'none';
+  document.querySelector('.prog-row').style.display = 'none';
+  document.getElementById('panel-success').classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function pickBiz(el) {
+  document.querySelectorAll('.biz,.biz2').forEach(function(c){c.classList.remove('sel')});
+  el.classList.add('sel');
+  selectedBiz = el.querySelector('h3').textContent;
+}
+
+function handleFile(input, fuId, fnId, wrapId) {
+  if (input.files && input.files[0]) {
+    var name = input.files[0].name;
+    uploadedFiles[fuId] = name;
+    var fn = document.getElementById(fnId);
+    if (fn) { fn.textContent = '✓ '+name; fn.style.display = 'block'; }
+    var fu = document.getElementById(fuId);
+    if (fu) { fu.classList.remove('invalid'); fu.style.borderColor='#166534'; fu.style.background='#F0FFF4'; }
+    if (wrapId) { var w = document.getElementById(wrapId); if(w) w.classList.remove('has-error'); }
+  }
+}
+
+document.querySelectorAll('input,select,textarea').forEach(function(el){
+  el.addEventListener('input', function(){
+    el.classList.remove('invalid');
+    var wrap = el.closest('.field');
+    if (wrap) wrap.classList.remove('has-error');
+  });
+});
+
+function openSaveModal()  { document.getElementById('saveModal').classList.add('open'); }
+function closeSaveModal() { document.getElementById('saveModal').classList.remove('open'); }
+</script>
+</body>
+</html>
